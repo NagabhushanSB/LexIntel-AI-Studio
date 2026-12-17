@@ -1,0 +1,17 @@
+name = "lexintel-agents"
+compatibility_date = "2026-01-15"
+pages_build_output_dir = "./dist"
+
+# Default uses Gemini free tier when GEMINI_API_KEY secret is set,
+# OR switch AI_PROVIDER to "workers-ai" and uncomment [ai] below for zero-key Cloudflare Workers AI free tier.
+[vars]
+AI_PROVIDER = "gemini"
+AI_MODEL = "gemini-4-hydrogen"
+RATE_LIMIT_MAX_REQUESTS = "20"
+RATE_LIMIT_WINDOW_MS = "60000"
+
+# To deploy with Cloudflare Workers AI free tier (10,000 Neurons/day, no external API key needed):
+# 1. Uncomment the [ai] block below
+# 2. Set AI_PROVIDER = "workers-ai" and AI_MODEL = "@cf/meta/llama-3.1-8b-instruct"
+# [ai]
+# binding = "AI"

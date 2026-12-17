@@ -1,0 +1,6 @@
+{
+  "name": "LexIntel Agents",
+  "description": "Intelligent Agents. Limitless Possibilities. Free AI-powered professional assistance across research, strategy, legal education, productivity, and custom workflows by LexIntel AI Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

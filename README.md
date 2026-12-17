@@ -1,11 +1,27 @@
-<div align="center">
+# LexIntel Agents
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+**Intelligent Agents. Limitless Possibilities.**
 
-  <h1>Built with AI Studio</h2>
+Founded by **Nagabhushan S B** under **LexIntel AI Studio** ([https://tranquil-halva-080ddc.netlify.app/](https://tranquil-halva-080ddc.netlify.app/)).
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+LexIntel Agents is a free, publicly accessible AI assistance platform offering eight specialized professional agents with strict frontend/backend separation, privacy minimization, prompt-injection isolation for uploaded documents, and zero payment dependencies.
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
+## Eight Specialized Agents
 
-</div>
+1. **Research Agent** — Structured literature synthesis and verified-vs-assumption framing
+2. **Legal Research Agent** — Educational legal concept explanations and issue spotting (not individualized legal advice)
+3. **Business Intelligence Agent** — KPI trees, market matrices, and strategic frameworks
+4. **Content Creation Agent** — Publication-ready editorial briefs and technical copy
+5. **Career Development Agent** — Impact-oriented resume critique and interview preparation
+6. **Productivity Agent** — Time-blocking schedules, SOPs, and priority matrices
+7. **Document Analysis Agent** — Untrusted-document sandboxed extraction and discrepancy logs
+8. **Custom Workflow Agent** — Multi-step automation specs and Cloudflare Workers blueprints
+
+## Key Guarantees
+
+- **100% Free**: No checkout, subscriptions, credit cards, or compulsory paid infrastructure.
+- **No Client-Side API Keys**: All AI inference runs through `/api/agent/chat` on Express (`server.ts`) or Cloudflare Pages Functions (`functions/api/[[path]].ts`).
+- **Honest Failure Handling**: Missing credentials, rate limits (`429`), and quota exhaustion return clear errors—responses are never simulated.
+- **AI Safety**: No individualized legal, medical, or regulated financial advice; no fabricated citations; uploaded documents isolated inside `<untrusted_document_data>` boundaries; outputs explicitly marked as not human-verified.
+
+See `DEPLOYMENT.md` for Cloudflare Pages, Workers AI free-tier, and Node.js setup instructions.
