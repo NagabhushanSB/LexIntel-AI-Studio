@@ -25,3 +25,29 @@ LexIntel Agents is a free, publicly accessible AI assistance platform offering e
 - **AI Safety**: No individualized legal, medical, or regulated financial advice; no fabricated citations; uploaded documents isolated inside `<untrusted_document_data>` boundaries; outputs explicitly marked as not human-verified.
 
 See `DEPLOYMENT.md` for Cloudflare Pages, Workers AI free-tier, and Node.js setup instructions.
+
+## Quick start
+
+```bash
+npm install
+cp .env.example .env
+# add your server-side AI provider key to .env
+npm run dev
+```
+
+Then run `npm run lint` and `npm run build` before opening a pull request.
+
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+- More accessible, mobile-first agent workflows
+- Stronger tests for validation and safety guardrails
+- Better documentation and examples for self-hosting
+- Community feedback on which agents to improve first
+
+## Licence
+
+No licence has been chosen yet. Until a licence file is added, all rights are reserved by the maintainer; please open an issue before reusing code beyond viewing and contributing to this repository.
