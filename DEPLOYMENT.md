@@ -84,3 +84,19 @@ Production Node start:
 npm run build
 NODE_ENV=production npm start
 ```
+
+---
+
+## 7. Troubleshooting
+
+| Symptom | Likely cause | Fix |
+| --- | --- | --- |
+| `npm install` fails with `ERESOLVE` / peer dependency conflict | Stale lockfile or mismatched Vite/esbuild versions | Delete `node_modules`, run `npm install` again; keep `esbuild` compatible with the installed Vite major version. |
+| Agent returns a credentials/configuration error | Missing server-side API key | Set `GEMINI_API_KEY` (or `AI_ENDPOINT_URL` + `AI_API_KEY`) in `.env` locally or as a Cloudflare secret. Never put keys in frontend code. |
+| HTTP `429` responses | Provider or app rate limit reached | Wait and retry; check provider quota; adjust `RATE_LIMIT_MAX_REQUESTS` only if you understand the abuse risk. |
+| Document upload rejected | Document exceeds 30,000 characters | Split or summarise the document before attaching it. |
+| Message rejected as too long | Message exceeds 8,000 characters | Shorten the prompt or attach long text as a document instead. |
+| Build succeeds but API calls fail in production | `/api/agent/chat` not deployed | Deploy the Cloudflare Pages Function (`functions/api/[[path]].ts`) or run `server.ts`; a static-only deploy has no AI backend. |
+| CORS errors from a custom endpoint | Provider does not allow your origin | Call the provider only from the server backend, or use a provider/endpoint that permits server-side requests. |
+
+Run `npm test`, `npm run lint`, and `npm run build` before reporting a deployment bug, and include the exact error message with secrets removed.
