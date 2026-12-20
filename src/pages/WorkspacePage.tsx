@@ -391,7 +391,8 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                     key={item.id}
                     type="button"
                     onClick={() => onNavigate(`/workspace/${item.id}`)}
-                    className={`flex min-h-[40px] items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
+                    aria-current={active ? 'page' : undefined}
+                    className={`flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 ${
                       active
                         ? 'bg-emerald-500/15 text-emerald-300 font-semibold border border-emerald-500/30'
                         : 'text-slate-300 hover:bg-slate-800/60 hover:text-white border border-transparent'
@@ -475,7 +476,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
               <button
                 type="button"
                 onClick={() => setDocOpen((prev) => !prev)}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
                   docContent.trim()
                     ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-300'
                     : 'border-slate-700 bg-[#0B1324] text-slate-200 hover:border-slate-600'
@@ -489,7 +490,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0}
                 onClick={() => handleExport('md')}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export MD</span>
@@ -499,7 +500,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0}
                 onClick={() => handleExport('json')}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>JSON</span>
@@ -509,7 +510,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0 && !isLoading}
                 onClick={clearConversation}
-                className="inline-flex min-h-[38px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/50 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/50 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Clear</span>
@@ -553,7 +554,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex min-h-[34px] items-center rounded-md border border-slate-700 bg-[#0B1324] px-3 py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors"
+                    className="inline-flex min-h-[44px] items-center rounded-md border border-slate-700 bg-[#0B1324] px-3 py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors"
                   >
                     Upload Text File (.txt, .md, .csv, .json)
                   </button>
@@ -565,7 +566,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                         setDocContent('');
                         setDocError('');
                       }}
-                      className="inline-flex min-h-[34px] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-slate-400 hover:text-rose-300"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-slate-400 hover:text-rose-300"
                     >
                       <X className="h-3.5 w-3.5" />
                       <span>Remove</span>
@@ -728,7 +729,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                     type="button"
                     onClick={() => setErrorBanner(null)}
                     aria-label="Dismiss error"
-                    className="text-rose-300 hover:text-white"
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-rose-300 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                   >
                     <X className="h-4 w-4" />
                   </button>
@@ -738,7 +739,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                     <button
                       type="button"
                       onClick={() => sendMessage({ retryLastUser: true })}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30 transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30 transition-colors"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>Retry Last Prompt</span>
