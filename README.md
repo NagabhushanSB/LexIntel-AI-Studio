@@ -50,4 +50,4 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_C
 
 ## Licence
 
-No licence has been chosen yet. Until a licence file is added, all rights are reserved by the maintainer; please open an issue before reusing code beyond viewing and contributing to this repository.
+MIT — see [LICENSE](LICENSE).

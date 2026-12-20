@@ -33,7 +33,7 @@
     "@types/express": "^4.17.21"
   },
   "description": "Free, public AI assistance platform with eight specialized agents by LexIntel AI Studio.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/NagabhushanSB/LexIntel-AI-Studio.git"
