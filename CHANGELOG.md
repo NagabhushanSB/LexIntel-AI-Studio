@@ -8,6 +8,7 @@
 - Workspace accessibility: larger touch targets and clearer current-agent state.
 
 ## Unreleased
+- Tests: catalogue-integrity tests for `src/shared/agents.ts` (unique ids, required fields, known categories, AGENT_MAP/isValidAgentId agreement).
 - Accessibility: keyboard-focus visibility check for the Marketplace and Workspace pages — added a global `:focus-visible` ring baseline plus explicit focus rings on controls that were missing or weak (Reset Filters, attach/export/clear/upload/remove/copy/retry/stop, document fields, and rendered Markdown links), covered by a new automated test.
 - Docs: DEPLOYMENT.md now documents every `.env.example` variable in a table (required/optional, purpose, safe placeholder), covered by a test that fails if a variable is added without documentation.
 - README: added an example prompt and expected output shape for each of the eight agents.
