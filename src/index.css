@@ -27,6 +27,15 @@
     text-wrap: balance;
   }
 
+  /* Keyboard-focus baseline: every interactive element gets a clearly
+     visible ring when reached by Tab, even if it has no focus utility
+     classes of its own. Elements with Tailwind focus-visible:ring-*
+     utilities keep their (more specific) ring instead. */
+  :focus-visible {
+    outline: 2px solid #34d399;
+    outline-offset: 2px;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;

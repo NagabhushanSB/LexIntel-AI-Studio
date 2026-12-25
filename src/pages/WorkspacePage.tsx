@@ -410,7 +410,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
             <button
               type="button"
               onClick={() => setInstructionsOpen((prev) => !prev)}
-              className="flex w-full items-center justify-between text-left lg:cursor-default"
+              className="flex w-full items-center justify-between rounded-md text-left lg:cursor-default focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               aria-expanded={instructionsOpen}
             >
               <span className="font-display text-sm font-semibold text-white">
@@ -476,7 +476,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
               <button
                 type="button"
                 onClick={() => setDocOpen((prev) => !prev)}
-                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap ${
+                className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
                   docContent.trim()
                     ? 'border-cyan-500/50 bg-cyan-500/10 text-cyan-300'
                     : 'border-slate-700 bg-[#0B1324] text-slate-200 hover:border-slate-600'
@@ -490,7 +490,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0}
                 onClick={() => handleExport('md')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>Export MD</span>
@@ -500,7 +500,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0}
                 onClick={() => handleExport('json')}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-600 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <Download className="h-3.5 w-3.5" />
                 <span>JSON</span>
@@ -510,7 +510,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 type="button"
                 disabled={messages.length === 0 && !isLoading}
                 onClick={clearConversation}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/50 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-slate-700 bg-[#0B1324] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/50 hover:text-rose-300 disabled:opacity-40 disabled:cursor-not-allowed transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
               >
                 <Trash2 className="h-3.5 w-3.5" />
                 <span>Clear</span>
@@ -554,7 +554,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
-                    className="inline-flex min-h-[44px] items-center rounded-md border border-slate-700 bg-[#0B1324] px-3 py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors"
+                    className="inline-flex min-h-[44px] items-center rounded-md border border-slate-700 bg-[#0B1324] px-3 py-1 text-xs font-medium text-slate-200 hover:border-slate-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                   >
                     Upload Text File (.txt, .md, .csv, .json)
                   </button>
@@ -566,7 +566,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                         setDocContent('');
                         setDocError('');
                       }}
-                      className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-slate-400 hover:text-rose-300"
+                      className="inline-flex min-h-[44px] items-center gap-1 rounded-md px-2.5 py-1 text-xs text-slate-400 hover:text-rose-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                     >
                       <X className="h-3.5 w-3.5" />
                       <span>Remove</span>
@@ -582,7 +582,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                   onChange={(e) => setDocName(e.target.value)}
                   placeholder="Document label (e.g., vendor-policy.txt)"
                   aria-label="Document label"
-                  className="rounded-lg border border-slate-800 bg-[#0B1324] px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                  className="rounded-lg border border-slate-800 bg-[#0B1324] px-3 py-2 text-xs text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
                 />
                 <div className="sm:col-span-2 flex items-center justify-between text-xs text-slate-400">
                   <span>
@@ -603,7 +603,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                 }}
                 placeholder="Paste non-confidential document text here for analysis..."
                 aria-label="Untrusted document text"
-                className="w-full rounded-lg border border-slate-800 bg-[#0B1324] p-3 text-xs leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+                className="w-full rounded-lg border border-slate-800 bg-[#0B1324] p-3 text-xs leading-relaxed text-slate-100 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none focus:ring-2 focus:ring-cyan-400"
               />
 
               {docError && (
@@ -664,7 +664,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                           <button
                             type="button"
                             onClick={() => handleCopyMessage(msg.id, msg.content)}
-                            className="inline-flex items-center gap-1 text-slate-400 hover:text-white transition-colors"
+                            className="inline-flex items-center gap-1 rounded-md px-1.5 py-1 text-slate-400 hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
                           >
                             {copiedId === msg.id ? (
                               <>
@@ -739,7 +739,7 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                     <button
                       type="button"
                       onClick={() => sendMessage({ retryLastUser: true })}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30 transition-colors"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg border border-rose-400/40 bg-rose-500/20 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/30 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                     >
                       <RotateCcw className="h-3.5 w-3.5" />
                       <span>Retry Last Prompt</span>
@@ -774,14 +774,14 @@ export function WorkspacePage({ agentId, onNavigate }: WorkspacePageProps) {
                   }}
                   placeholder={`Ask ${agent.name}... (Shift+Enter for newline)`}
                   aria-label={`Message ${agent.name}`}
-                  className="min-h-[52px] max-h-44 flex-1 resize-y rounded-xl border border-slate-800 bg-[#060B17] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+                  className="min-h-[52px] max-h-44 flex-1 resize-y rounded-xl border border-slate-800 bg-[#060B17] px-4 py-3 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
                 />
 
                 {isLoading ? (
                   <button
                     type="button"
                     onClick={stopGeneration}
-                    className="inline-flex h-[52px] shrink-0 items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 text-sm font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors whitespace-nowrap"
+                    className="inline-flex h-[52px] shrink-0 items-center gap-2 rounded-xl border border-rose-500/40 bg-rose-500/15 px-4 text-sm font-semibold text-rose-200 hover:bg-rose-500/25 transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-rose-300"
                   >
                     <Square className="h-4 w-4" />
                     <span>Stop</span>

@@ -64,7 +64,7 @@ export function MarketplacePage({ onNavigate }: MarketplacePageProps) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search agents or capabilities..."
             aria-label="Search AI agents"
-            className="h-11 w-full rounded-lg border border-slate-800 bg-[#0B1324] pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-1 focus:ring-emerald-400"
+            className="h-11 w-full rounded-lg border border-slate-800 bg-[#0B1324] pl-10 pr-4 text-sm text-slate-100 placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none focus:ring-2 focus:ring-emerald-400"
           />
         </div>
 
@@ -115,7 +115,7 @@ export function MarketplacePage({ onNavigate }: MarketplacePageProps) {
               setSearch('');
               setSelectedCategory('All');
             }}
-            className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition-colors"
+            className="inline-flex min-h-[40px] items-center rounded-lg bg-emerald-500 px-4 py-2 text-sm font-semibold text-slate-950 hover:bg-emerald-400 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-300"
           >
             Reset Filters
           </button>

@@ -51,7 +51,7 @@ function renderInline(text: string, keyPrefix: string): React.ReactNode[] {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-emerald-400 underline decoration-emerald-500/40 underline-offset-2 hover:text-emerald-300 transition-colors"
+            className="rounded-sm text-emerald-400 underline decoration-emerald-500/40 underline-offset-2 hover:text-emerald-300 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400"
           >
             {label}
           </a>
