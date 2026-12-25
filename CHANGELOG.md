@@ -8,6 +8,7 @@
 - Workspace accessibility: larger touch targets and clearer current-agent state.
 
 ## Unreleased
+- Docs: added a fictional worked contract-review example (`examples/contract-review-walkthrough.md`) with sample input, prompt, illustrative output, verification steps, and a not-legal-advice disclaimer, linked from the README examples section.
 - Tests: catalogue-integrity tests for `src/shared/agents.ts` (unique ids, required fields, known categories, AGENT_MAP/isValidAgentId agreement).
 - Accessibility: keyboard-focus visibility check for the Marketplace and Workspace pages — added a global `:focus-visible` ring baseline plus explicit focus rings on controls that were missing or weak (Reset Filters, attach/export/clear/upload/remove/copy/retry/stop, document fields, and rendered Markdown links), covered by a new automated test.
 - Docs: DEPLOYMENT.md now documents every `.env.example` variable in a table (required/optional, purpose, safe placeholder), covered by a test that fails if a variable is added without documentation.

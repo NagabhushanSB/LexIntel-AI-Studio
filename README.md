@@ -23,6 +23,11 @@ One generic, educational example per agent, with the shape of output to expect.
 These match the suggested prompts in `src/shared/agents.ts`; never paste real
 personal or client data into an example or a live prompt.
 
+For a full end-to-end pass, see the fictional
+[contract-review walkthrough](examples/contract-review-walkthrough.md): sample
+input, prompt, illustrative output, and how to verify each point. General
+information only, not legal advice.
+
 ### Research Agent
 - **Prompt:** "Create a structured comparison framework for evaluating open-weight vs. hosted LLMs for enterprise privacy."
 - **Expected output:** Structured Markdown with Executive Summary, Verified Principles vs. Assumptions, and Next Questions.
