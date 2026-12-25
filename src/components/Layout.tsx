@@ -200,6 +200,12 @@ export function Layout({ route, onNavigate, children }: LayoutProps) {
                   <span>Visit LexIntel AI Studio</span>
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
+                <a
+                  href="mailto:nagabhushansb39+lexintel@gmail.com"
+                  className="mt-2 block text-sm font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                >
+                  nagabhushansb39+lexintel@gmail.com
+                </a>
               </div>
             </div>
 

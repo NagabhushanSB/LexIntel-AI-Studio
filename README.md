@@ -91,6 +91,10 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_C
 - Better documentation and examples for self-hosting
 - Community feedback on which agents to improve first
 
+## Contact
+
+Official contact email: [nagabhushansb39+lexintel@gmail.com](mailto:nagabhushansb39+lexintel@gmail.com)
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE).

@@ -62,6 +62,15 @@ export function ContactPage() {
               <div className="text-xs text-slate-400">Founder</div>
               <div className="font-semibold text-white">Nagabhushan S B</div>
             </div>
+            <div>
+              <div className="text-xs text-slate-400">Official Email</div>
+              <a
+                href="mailto:nagabhushansb39+lexintel@gmail.com"
+                className="font-semibold text-emerald-400 hover:text-emerald-300 transition-colors"
+              >
+                nagabhushansb39+lexintel@gmail.com
+              </a>
+            </div>
             <div className="pt-1">
               <a
                 href="https://tranquil-halva-080ddc.netlify.app/"
