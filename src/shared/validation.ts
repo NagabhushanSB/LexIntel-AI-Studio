@@ -302,26 +302,61 @@ export function validateContactPayload(body: unknown):
   };
 }
 
+function isBlockedIpv4(host: string): boolean {
+  const parts = host.split('.');
+  if (parts.length !== 4 || parts.some((p) => !/^\d{1,3}$/.test(p))) return false;
+  const [a, b, c] = parts.map(Number);
+  if (parts.some((p) => Number(p) > 255)) return true;
+  return (
+    a === 0 || // "this host" / unspecified 0.0.0.0/8
+    a === 10 || // private
+    a === 127 || // loopback 127.0.0.0/8, not just 127.0.0.1
+    (a === 100 && b >= 64 && b <= 127) || // CGNAT 100.64.0.0/10
+    (a === 169 && b === 254) || // link-local incl. cloud metadata 169.254.169.254
+    (a === 172 && b >= 16 && b <= 31) || // private
+    (a === 192 && b === 0 && (c === 0 || c === 2)) || // 192.0.0.0/24 + TEST-NET-1
+    (a === 192 && b === 168) || // private
+    (a === 198 && (b === 18 || b === 19)) || // benchmarking 198.18.0.0/15
+    (a === 198 && b === 51 && c === 100) || // TEST-NET-2
+    (a === 203 && b === 0 && c === 113) || // TEST-NET-3
+    a >= 224 // multicast + reserved
+  );
+}
+
+function isBlockedIpv6(host: string): boolean {
+  // URL.hostname keeps brackets for IPv6 literals.
+  const h = host.replace(/^\[|\]$/g, '');
+  if (!h.includes(':')) return false;
+  if (h === '::' || h === '::1') return true; // unspecified + loopback
+  // IPv4-mapped / compatible forms, e.g. ::ffff:7f00:1 for 127.0.0.1
+  const mapped = h.match(/^::(?:ffff:)?([0-9a-f]{1,4}):([0-9a-f]{1,4})$/);
+  if (mapped) {
+    const hi = parseInt(mapped[1], 16);
+    const lo = parseInt(mapped[2], 16);
+    return isBlockedIpv4(`${hi >> 8}.${hi & 0xff}.${lo >> 8}.${lo & 0xff}`);
+  }
+  const first = parseInt(h.split(':')[0] || '0', 16);
+  return (
+    (first & 0xfe00) === 0xfc00 || // unique-local fc00::/7
+    (first & 0xffc0) === 0xfe80 || // link-local fe80::/10
+    (first & 0xff00) === 0xff00 // multicast ff00::/8
+  );
+}
+
 export function validateSafeExternalEndpoint(rawUrl: string): boolean {
   try {
     const parsed = new URL(rawUrl);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return false;
     }
-    const host = parsed.hostname.toLowerCase();
-    // Block loopback, private, and link-local metadata endpoints (SSRF protection)
-    if (
-      host === 'localhost' ||
-      host === '127.0.0.1' ||
-      host === '0.0.0.0' ||
-      host === '::1' ||
-      host === '169.254.169.254' ||
-      host.startsWith('10.') ||
-      host.startsWith('192.168.') ||
-      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
-    ) {
-      return false;
-    }
+    // Credentials in the URL can mask the real host and leak into logs.
+    if (parsed.username || parsed.password) return false;
+    const host = parsed.hostname.toLowerCase().replace(/\.$/, '');
+    if (!host || host === 'localhost' || host.endsWith('.localhost')) return false;
+    // Block loopback, private, link-local and metadata endpoints (SSRF).
+    // The URL parser normalises integer/hex/octal IPv4 forms to dotted
+    // quad first, so 2130706433 and 0x7f000001 arrive as 127.0.0.1.
+    if (isBlockedIpv4(host) || isBlockedIpv6(host)) return false;
     return true;
   } catch {
     return false;
